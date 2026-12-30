@@ -44,7 +44,7 @@ const grid = $("#galleryGrid");
 const dialog = $("#noteDialog");
 const favoritesKey = "little-love-letters-favorites";
 let favorites = loadFavorites();
-let activeFilter = "all";
+let activeFilter = document.body.dataset.season || "all";
 let currentIndex = 0;
 let letterUnlocked = false;
 let showingFavorites = false;
@@ -207,6 +207,7 @@ function showToast(message) {
 
 function toggleSeason(button) {
   activeFilter = button.dataset.filter;
+  window.setSeasonAmbience(activeFilter);
   document.querySelectorAll(".filter-chip").forEach((chip) => {
     const selected = chip === button;
     chip.classList.toggle("active", selected);
@@ -216,6 +217,9 @@ function toggleSeason(button) {
 }
 
 document.querySelectorAll(".filter-chip").forEach((button) => {
+  const selected = button.dataset.filter === activeFilter;
+  button.classList.toggle("active", selected);
+  button.setAttribute("aria-pressed", String(selected));
   button.addEventListener("click", () => {
     showingFavorites = false;
     $("#favoritesToggle").classList.remove("active");
@@ -238,6 +242,7 @@ $("#surpriseButton").addEventListener("click", () => {
   if (!visible.length) {
     showingFavorites = false;
     activeFilter = "all";
+    window.setSeasonAmbience(activeFilter);
     $("#favoritesToggle").classList.remove("active");
     $("#favoritesToggle").setAttribute("aria-pressed", "false");
     $("#favoriteButtonText").textContent = "Keepsakes";

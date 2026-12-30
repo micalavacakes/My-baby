@@ -14,6 +14,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  transition:background-color .7s ease;
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
   background:
@@ -386,4 +387,29 @@ h1 em { color:var(--pink-dark);font-style:normal; }
   .page-link,.favorites-toggle,.filter-chip,.read-button,.heart-button,.save-note,.dialog-nav button,.dialog-close,.memory-image,.favorite-photo,.surprise-button,.password-row button { min-height:44px; }
   .heart-button { width:44px; }
   .dialog-close { width:44px;height:44px; }
+}
+
+body[data-season="winter"] { background-color:#edf6fb; }
+body[data-season="spring"] { background-color:#f5f4e9; }
+body[data-season="summer"] { background-color:#fff4d8; }
+body[data-season="autumn"] { background-color:#f6eadb; }
+.season-ambience { position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;user-select:none; }
+.season-ambience[hidden] { display:none; }
+.season-ambience::before { content:"";position:absolute;inset:0;opacity:.34; }
+.season-ambience[data-season="winter"]::before { background:linear-gradient(180deg,rgba(207,231,249,.7),rgba(244,250,255,.18) 65%,rgba(255,255,255,.28)); }
+.season-ambience[data-season="spring"]::before { background:radial-gradient(ellipse at 12% 18%,rgba(255,178,205,.36),transparent 42%),radial-gradient(ellipse at 87% 68%,rgba(168,214,155,.3),transparent 45%); }
+.season-ambience[data-season="summer"]::before { background:linear-gradient(145deg,rgba(255,225,143,.18),transparent 48%,rgba(255,192,109,.18)); }
+.season-ambience[data-season="autumn"]::before { background:radial-gradient(ellipse at 8% 12%,rgba(244,175,105,.34),transparent 43%),linear-gradient(180deg,rgba(255,211,149,.14),rgba(235,143,108,.12)); }
+.season-particle { position:absolute;top:-9vh;left:var(--x);color:#fff;font-size:var(--size);line-height:1;text-shadow:0 2px 8px rgba(95,102,125,.2);opacity:.7;animation:season-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity; }
+.season-ambience[data-season="spring"] .season-particle { color:#e98fab;text-shadow:0 2px 8px rgba(161,99,123,.22);animation-name:season-petal-fall; }
+.season-ambience[data-season="summer"] .season-particle { top:var(--y);color:#d39a32;text-shadow:0 2px 8px rgba(170,122,35,.25);animation-name:season-sparkle; }
+.season-ambience[data-season="autumn"] .season-particle { text-shadow:0 2px 8px rgba(112,67,39,.2); }
+.season-ambience[data-season="summer"]::after { content:"";position:absolute;top:clamp(22px,6vh,76px);right:clamp(12px,6vw,88px);width:clamp(96px,17vw,205px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,250,208,.88) 0,rgba(255,218,122,.54) 52%,rgba(255,193,90,0) 73%);filter:blur(1px);animation:season-sun-pulse 4.8s ease-in-out infinite; }
+@keyframes season-fall { 0% { opacity:0;transform:translate3d(0,-12vh,0) rotate(0); }10% { opacity:.72; }100% { opacity:.16;transform:translate3d(var(--drift),112vh,0) rotate(var(--turn)); } }
+@keyframes season-petal-fall { 0% { opacity:0;transform:translate3d(0,-12vh,0) rotate(-25deg) scale(.35); }10% { opacity:.72;transform:scale(1); }100% { opacity:.16;transform:translate3d(var(--drift),112vh,0) rotate(var(--turn)) scale(.78); } }
+@keyframes season-sparkle { 0%,100% { opacity:.25;transform:translateY(0) scale(.75) rotate(-8deg); }50% { opacity:.82;transform:translateY(-10px) scale(1.16) rotate(8deg); } }
+@keyframes season-sun-pulse { 0%,100% { transform:scale(.97);opacity:.72; }50% { transform:scale(1.05);opacity:.95; } }
+@media (prefers-reduced-motion: reduce) {
+  .season-particle { top:var(--y);animation:none!important;opacity:.22; }
+  .season-ambience[data-season="summer"]::after { animation:none; }
 }
