@@ -354,3 +354,36 @@ h1 em { color:var(--pink-dark);font-style:normal; }
 #favoriteViewer img { max-width:100%;max-height:calc(90vh - 38px);object-fit:contain;border-radius:16px; }
 @media (max-width:720px) { .favorite-gallery { max-width:560px;grid-template-columns:1fr; }.main-photo { height:min(72vh,540px); }.favorite-secondary { display:grid;grid-template-columns:1fr 1fr;gap:8px; }.favorite-secondary .favorite-photo { height:190px;min-height:0; }.favorite-secondary figcaption { font-size:10px; } }
 @media (max-width:480px) { .favorite-hero { padding:39px 4px 18px; }.doodle-left { left:2%;top:33px;font-size:25px; }.doodle-right { right:3%;bottom:12px;font-size:27px; }.favorite-gallery { gap:12px;margin-top:8px; }.favorite-gallery figure { padding:6px;border-radius:18px; }.favorite-photo { border-radius:13px; }.main-photo { height:64vh; }.favorite-secondary .favorite-photo { height:135px; }.favorite-gallery figcaption { padding:7px 3px 2px;font-size:10px; }.favorite-signoff { margin-top:20px;font-size:14px; } }
+
+
+@media (max-width:680px) {
+  .topbar { height:auto;min-height:70px;padding:10px 0;gap:10px;flex-wrap:wrap; }
+  .brand { flex:0 0 auto;white-space:nowrap; }
+  .top-actions { min-width:0;max-width:100%;flex:1 1 260px;gap:4px;flex-wrap:wrap;justify-content:flex-end; }
+  .top-actions > * { white-space:nowrap; }
+}
+
+@media (max-width:480px) {
+  .topbar { align-items:center; }
+  .top-actions { width:100%;flex:1 0 100%;justify-content:flex-start; }
+  .page-link,.favorites-toggle { min-height:40px; }
+  .surprise-button { width:100%;max-width:360px;min-width:0; }
+  .gallery-heading,.memory-heading { align-items:flex-start;flex-wrap:wrap; }
+  .favorite-gallery .main-photo { height:min(64vh,540px);height:min(64dvh,540px); }
+  .note-dialog,.picture-viewer,#favoriteViewer { max-height:90dvh; }
+  .viewer-scene { height:min(58dvh,470px); }
+  #favoriteViewer img { max-height:calc(90dvh - 38px); }
+}
+
+@media (max-width:360px) {
+  .top-actions { gap:2px; }
+  .page-link { padding-right:6px;padding-left:6px;font-size:10px; }
+  .favorites-toggle { padding-right:8px;padding-left:8px; }
+  .note-dialog { width:calc(100% - 20px);padding:18px 16px 14px;border-radius:22px; }
+}
+
+@media (hover:none) {
+  .page-link,.favorites-toggle,.filter-chip,.read-button,.heart-button,.save-note,.dialog-nav button,.dialog-close,.memory-image,.favorite-photo,.surprise-button,.password-row button { min-height:44px; }
+  .heart-button { width:44px; }
+  .dialog-close { width:44px;height:44px; }
+}
