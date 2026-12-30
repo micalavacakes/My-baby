@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf6ee" />
+    <title>Our Little Memories — 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Back to love letters">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          <span>little love letters</span>
+        </a>
+        <div class="top-actions">
+          <a class="page-link" href="index.html">Love letters <span aria-hidden="true">♡</span></a>
+          <a class="page-link" href="favorite.html">My favorite <span aria-hidden="true">♡</span></a>
+          <span class="year-pill">✦ &nbsp; 2026</span>
+        </div>
+      </nav>
+
+      <section class="picture-hero">
+        <div class="picture-hero-copy">
+          <p class="eyebrow"><span class="tiny-sun" aria-hidden="true">✷</span> A scrapbook made for us</p>
+          <h1>Our little <em>memories</em><span class="title-heart" aria-hidden="true">♡</span></h1>
+          <p class="intro">A cozy little album of sweet memories, Baby. Every picture is here to stay, just like my favorite moments with you.</p>
+        </div>
+        <div class="picture-sticker" aria-hidden="true"><span>📷</span><i>♡</i></div>
+      </section>
+
+      <section class="memory-section" aria-labelledby="memoryTitle">
+        <header class="memory-heading">
+          <div>
+            <p class="section-kicker">Little moments, kept close</p>
+            <h2 id="memoryTitle">Our picture gallery</h2>
+          </div>
+            <p class="gallery-count">15 sweet memories</p>
+        </header>
+
+        <div class="memory-grid" id="memoryGrid">
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span aria-hidden="true">✿</span>
+        <p>Every picture holds a little piece of our story.</p>
+        <span aria-hidden="true">✿</span>
+      </footer>
+    </main>
+
+    <dialog class="picture-viewer" id="pictureViewer" aria-label="Picture preview">
+      <button class="dialog-close" id="closePicture" aria-label="Close picture">×</button>
+      <div class="viewer-scene" id="viewerScene" aria-hidden="true">
+        <img class="viewer-photo" id="viewerPhoto" alt="" hidden />
+        <span class="scene-art" id="viewerEmoji"></span>
+        <span class="scene-extra" id="viewerExtra"></span>
+      </div>
+    </dialog>
+
+    <div class="toast" id="pictureToast" role="status" aria-live="polite"></div>
+    <script src="pictures.js"></script>
+    <script src="cursor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf6ee" />
+    <title>My Favorite — A Little Love Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell favorite-page">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Back to love letters">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          <span>little love letters</span>
+        </a>
+        <div class="top-actions">
+          <a class="page-link" href="index.html">Love letters <span aria-hidden="true">♡</span></a>
+          <a class="page-link" href="pictures.html">Our pictures <span aria-hidden="true">✿</span></a>
+          <span class="year-pill">✦ &nbsp; just us</span>
+        </div>
+      </nav>
+
+      <section class="favorite-hero">
+        <p class="eyebrow"><span class="tiny-sun" aria-hidden="true">✷</span> A page kept close</p>
+        <h1>My favorite <em>person</em><span class="title-heart" aria-hidden="true">♡</span></h1>
+        <p class="intro">No matter where we are or what we're doing, my favorite place is right beside you, Baby.</p>
+        <span class="favorite-doodle doodle-left" aria-hidden="true">♡</span>
+        <span class="favorite-doodle doodle-right" aria-hidden="true">✿</span>
+      </section>
+
+      <section class="favorite-gallery" aria-label="Favorite moments together">
+        <figure class="favorite-main">
+          <button class="favorite-photo main-photo" type="button" data-src="favorites/my-favorite.jpg" data-alt="A sweet selfie together">
+            <img src="favorites/my-favorite.jpg" alt="A sweet selfie together" />
+            <span class="favorite-photo-heart" aria-hidden="true">♥</span>
+            <span class="photo-hint">our favorite kind of close</span>
+          </button>
+          <figcaption><span>my favorite smile</span><span>♡</span></figcaption>
+        </figure>
+
+        <figure class="favorite-secondary">
+          <button class="favorite-photo sunset-photo" type="button" data-src="favorites/our-sunset-walk.jpg" data-alt="Walking together beside the sea at sunset">
+            <img src="favorites/our-sunset-walk.jpg" alt="Walking together beside the sea at sunset" />
+            <span class="favorite-photo-heart" aria-hidden="true">♡</span>
+          </button>
+          <figcaption><span>wherever we go, together</span></figcaption>
+          <button class="favorite-photo family-photo" type="button" data-src="favorites/favorite-family-moment.jpg" data-alt="A happy family picture">
+            <img src="favorites/favorite-family-moment.jpg" alt="A happy family picture" />
+            <span class="favorite-photo-heart" aria-hidden="true">♡</span>
+          </button>
+          <figcaption><span>a moment that means so much</span></figcaption>
+        </figure>
+      </section>
+
+      <p class="favorite-signoff">If I had to pick my favorite thing in every picture, it would still be you, Baby. ♡</p>
+      <footer class="footer"><span aria-hidden="true">✿</span><p>My favorite person. My favorite memories. My favorite us.</p><span aria-hidden="true">✿</span></footer>
+    </main>
+
+    <dialog class="picture-viewer" id="favoriteViewer" aria-label="Favorite photo preview">
+      <button class="dialog-close" id="closeFavoriteViewer" aria-label="Close photo">×</button>
+      <img id="favoriteViewerImage" alt="" />
+    </dialog>
+
+    <script src="favorite.js"></script>
+    <script src="cursor.js"></script>
+  </body>
+</html>
